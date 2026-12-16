@@ -29,7 +29,11 @@ local function make_rg_args(extra)
 end
 
 local stable_sort = {
-  fields = { "score:desc", "file:asc", "pos:asc" },
+  fields = {
+    "score:desc",
+    "file:asc",
+    "idx",
+  },
 }
 
 local grep_keys = {
