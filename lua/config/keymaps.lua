@@ -1,36 +1,82 @@
--- ~/.config/nvim/lua/config/keymaps.lua 或你的自定义配置中
+
 if vim.g.vscode then
   local vscode = require("vscode")
 
-  -- 文件浏览器 (对应 <leader>e)
-  vim.keymap.set("n", "<leader>e", function()
-     vscode.call("workbench.view.explorer")
-  end, { desc = "Reveal in Explorer" })
+  -- 通用 VSCode 命令映射
+  local function map(lhs, command, desc, mode)
+    vim.keymap.set(mode or "n", lhs, function()
+      vscode.call(command)
+    end, { desc = desc, silent = true })
+  end
 
-  -- 终端切换 (LazyVim 默认 <C-/> 或 <leader>ft 可能失效)
-  vim.keymap.set("n", "<C-/>", function()
-    vscode.call("workbench.action.terminal.toggleTerminal")
-  end, { desc = "Toggle Terminal" })
+  -- ==========================================================
+  -- Explorer / Command Palette
+  -- ==========================================================
 
-  -- 全局搜索 (类似 LazyVim 的 <leader>/ 或 <leader>sg)
-  vim.keymap.set("n", "<leader>/", function()
-    vscode.call("workbench.action.findInFiles")
-  end, { desc = "Find in Files" })
+  map("<leader>e", "workbench.view.explorer", "Explorer")
+  map("<leader>sc", "workbench.action.showCommands", "Command Palette")
 
-  -- 命令面板 (替代 LazyVim 的 <leader>sC 等)
-  vim.keymap.set("n", "<leader>sc", function()
-    vscode.call("workbench.action.showCommands")
-  end, { desc = "Command Palette" })
+  -- ==========================================================
+  -- Search
+  -- ==========================================================
 
-  -- <leader>sw = 在文件中搜索光标下的单词（模拟 LazyVim 的 grep_string）
+  -- 搜索光标下的单词
   vim.keymap.set("n", "<leader>sw", function()
-    local word = vim.fn.expand("<cword>") -- 获取光标下的单词
+    local word = vim.fn.expand("<cword>")
+
+    local opts = {}
     if word ~= "" then
-      vscode.action("workbench.action.findInFiles", {
-        args = { query = word, triggerSearch = true },
-      })
-    else
-      vscode.action("workbench.action.findInFiles") -- 没有单词时打开空白搜索面板
+      opts = {
+        args = {
+          query = word,
+          triggerSearch = true,
+          matchWholeWord = true,
+        },
+      }
     end
-  end, { desc = "Search word under cursor in files" })
+
+    vscode.call("workbench.action.findInFiles", opts)
+  end, { desc = "Search Word in Files", silent = true })
+
+  -- ==========================================================
+  -- File Management
+  -- ==========================================================
+
+  map("<leader>fr", "workbench.action.openRecent", "Recent Files")
+  map("<leader>fb", "workbench.action.showAllEditors", "Open Editors")
+  map("<leader>bd", "workbench.action.closeActiveEditor", "Close Editor")
+  map("<leader>bo", "workbench.action.closeOtherEditors", "Close Other Editors")
+
+  -- ==========================================================
+  -- Diagnostics
+  -- ==========================================================
+
+  map("<leader>sd", "workbench.actions.view.problems", "Problems")
+
+  -- ==========================================================
+  -- Git
+  -- ==========================================================
+
+  map("<leader>gs", "workbench.view.scm", "Source Control")
+
+  -- ==========================================================
+  -- Code Formatting
+  -- ==========================================================
+
+  vim.keymap.set("x", "<leader>cF", function()
+    vscode.call("editor.action.formatSelection")
+  end, { desc = "Format Selection", silent = true })
+
+  -- ==========================================================
+  -- Code Folding
+  -- ==========================================================
+
+  map("zM", "editor.foldAll", "Fold All")
+  map("zR", "editor.unfoldAll", "Unfold All")
+  map("za", "editor.toggleFold", "Toggle Fold")
+  map("zc", "editor.fold", "Fold")
+  map("zo", "editor.unfold", "Unfold")
+  map("zC", "editor.foldRecursively", "Fold Recursively")
+  map("zO", "editor.unfoldRecursively", "Unfold Recursively")
 end
+
