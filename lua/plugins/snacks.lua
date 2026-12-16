@@ -63,7 +63,7 @@ return {
             sort = stable_sort,
           },
           grep_word = {
-            args = default_rg_args,
+            args = vim.list_extend(vim.deepcopy(default_rg_args), { "--word-regexp" }),
             sort = stable_sort,
           },
           grep_buffers = {
@@ -97,7 +97,7 @@ return {
             keys = {
               ["<C-j>"] = { "list_down", mode = { "i", "n" } },
               ["<C-k>"] = { "list_up", mode = { "i", "n" } },
-              ["<M-g>"] = { "toggle_live", mode = { "i", "n" } },
+              ["<A-g>"] = { "toggle_live", mode = { "i", "n" } },
               ["<A-w>"] = { "toggle_word_regexp", mode = { "i", "n" }, desc = "Toggle Word Regexp" },
               ["<A-c>"] = { "toggle_case_sensitive", mode = { "i", "n" }, desc = "Toggle Case Sensitive" },
             },
