@@ -8,7 +8,7 @@ return {
         ["<C-k>"] = { "select_prev", "fallback" },
         ["<CR>"] = { "accept", "fallback" },
       },
-      signature = { enabled = true },
+      -- signature = { enabled = true },
     },
   },
 }
