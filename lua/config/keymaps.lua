@@ -78,5 +78,23 @@ if vim.g.vscode then
   map("zo", "editor.unfold", "Unfold")
   map("zC", "editor.foldRecursively", "Fold Recursively")
   map("zO", "editor.unfoldRecursively", "Unfold Recursively")
+
+  -- VS Code terminal
+  map("<C-/>", "workbench.action.terminal.toggleTerminal", "Toggle Terminal")
+
+  -- Command palette
+  map("<leader>sc", "workbench.action.showCommands", "Command Palette")
+
+  -- Find in files
+  map("<leader>/", "workbench.action.findInFiles", "Find in Files")
+
+  -- Save
+  map("<leader>w", "workbench.action.files.save", "Save File")
+
+  -- Format
+  map("<leader>cf", "editor.action.formatDocument", "Format Document")
+
+  -- Quick Fix
+  map("<leader>ca", "editor.action.quickFix", "Code Actions")
 end
 
