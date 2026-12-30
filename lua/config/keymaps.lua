@@ -1,10 +1,9 @@
-
 if vim.g.vscode then
   local vscode = require("vscode")
 
   -- 通用 VSCode 命令映射
-  local function map(lhs, command, desc, mode)
-    vim.keymap.set(mode or "n", lhs, function()
+  local function map(lhs, command, desc)
+    vim.keymap.set("n", lhs, function()
       vscode.call(command)
     end, { desc = desc, silent = true })
   end
@@ -82,9 +81,6 @@ if vim.g.vscode then
   -- VS Code terminal
   map("<C-/>", "workbench.action.terminal.toggleTerminal", "Toggle Terminal")
 
-  -- Command palette
-  map("<leader>sc", "workbench.action.showCommands", "Command Palette")
-
   -- Find in files
   map("<leader>/", "workbench.action.findInFiles", "Find in Files")
 
@@ -97,4 +93,3 @@ if vim.g.vscode then
   -- Quick Fix
   map("<leader>ca", "editor.action.quickFix", "Code Actions")
 end
-

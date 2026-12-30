@@ -160,21 +160,13 @@ return {
 
             local args = picker.opts.args or {}
 
-            local enabled = vim.tbl_contains(args, "--word-regexp")
-              or vim.tbl_contains(args, "-w")
+            local enabled = vim.tbl_contains(args, "--word-regexp") or vim.tbl_contains(args, "-w")
 
             local next_enabled = not enabled
 
-            update_rg_args(
-              picker,
-              RG_FLAGS.word,
-              next_enabled and "--word-regexp" or nil
-            )
+            update_rg_args(picker, RG_FLAGS.word, next_enabled and "--word-regexp" or nil)
 
-            vim.notify(
-              "Word Regexp: " .. (next_enabled and "ON" or "OFF"),
-              vim.log.levels.INFO
-            )
+            vim.notify("Word Regexp: " .. (next_enabled and "ON" or "OFF"), vim.log.levels.INFO)
           end,
 
           -- 切换大小写敏感
@@ -185,21 +177,13 @@ return {
 
             local args = picker.opts.args or {}
 
-            local is_sensitive = vim.tbl_contains(args, "--case-sensitive")
-              or vim.tbl_contains(args, "-s")
+            local is_sensitive = vim.tbl_contains(args, "--case-sensitive") or vim.tbl_contains(args, "-s")
 
             local next_sensitive = not is_sensitive
 
-            update_rg_args(
-              picker,
-              RG_FLAGS.case,
-              next_sensitive and "--case-sensitive" or "--ignore-case"
-            )
+            update_rg_args(picker, RG_FLAGS.case, next_sensitive and "--case-sensitive" or "--ignore-case")
 
-            vim.notify(
-              "Case Sensitive: " .. (next_sensitive and "ON" or "OFF"),
-              vim.log.levels.INFO
-            )
+            vim.notify("Case Sensitive: " .. (next_sensitive and "ON" or "OFF"), vim.log.levels.INFO)
           end,
         },
 
